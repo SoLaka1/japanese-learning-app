@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.tsbuildinfo
+*.tsbuildinfo.*
+.DS_Store
+
+# Pre-recorded pronunciation clips are generated locally, not committed
+# (3307 MP3 files, ~32 MB). See scripts/generate-audio.mjs and the README.
+client/src/assets/audio/*.mp3
