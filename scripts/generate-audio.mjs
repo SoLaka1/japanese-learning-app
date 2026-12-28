@@ -131,13 +131,18 @@ async function main() {
   if (!mapOnly) {
     const todo = missing.slice(0, limit);
     let done = 0;
-    for (const text of todo) {
-      await synthesize(text, join(audioDir, clipName(text)));
-      done += 1;
-      if (done % 50 === 0 || done === todo.length) {
-        console.log(`synthesized ${done}/${todo.length}`);
+    let next = 0;
+    const workers = Array.from({ length: 16 }, async () => {
+      while (next < todo.length) {
+        const text = todo[next++];
+        await synthesize(text, join(audioDir, clipName(text)));
+        done += 1;
+        if (done % 100 === 0 || done === todo.length) {
+          console.log(`synthesized ${done}/${todo.length}`);
+        }
       }
-    }
+    });
+    await Promise.all(workers);
   }
   const mapped = writeMap(texts);
   console.log(
