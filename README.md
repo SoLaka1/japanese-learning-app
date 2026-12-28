@@ -2,7 +2,7 @@
 
 一个覆盖 JLPT **N5–N1** 的日语学习应用：**1596 个核心词汇 + 174 条语法**，带翻面卡片、测验、间隔重复复习和预录日语发音。界面为中文，手机优先设计，深色/浅色模式跟随系统。
 
-**在线使用**：https://liangpi1.github.io/japanese-learning-app/
+**在线使用**：https://solaka1.github.io/japanese-learning-app/
 
 ## 功能
 
